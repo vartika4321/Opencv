@@ -1,0 +1,21 @@
+import cv2
+import numpy as np
+
+cap = cv2.VideoCapture(0)
+
+while True:
+    success, img = cap.read()
+    img2 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    img3 = cv2.Canny(img2,150,200)
+    img4 = cv2.GaussianBlur (img2,(3,3),10)
+    img5 = cv2.GaussianBlur(img2, (3, 3), 6)
+    img6 = cv2.GaussianBlur(img2, (3, 3), 5)
+
+    cv2.imshow('kuch bhi', img)
+    cv2.imshow('kuch bhi 2', img2)
+    cv2.imshow('kuch bh',img3)
+    cv2.imshow('kuch bh', img4)
+    cv2.imshow('kuch bh', img5)
+    cv2.imshow('kuch bh', img6)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
